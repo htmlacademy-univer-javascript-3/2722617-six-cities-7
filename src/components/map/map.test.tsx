@@ -148,12 +148,20 @@ describe('Map', () => {
     const [first, second] = leaflet.markers;
     expect(first.setIcon).toHaveBeenCalledWith(
       expect.objectContaining({
-        options: expect.objectContaining({ iconUrl: '/img/pin.svg' }),
+        options: {
+          iconUrl: '/img/pin.svg',
+          iconSize: [40, 40],
+          iconAnchor: [20, 40],
+        },
       }),
     );
     expect(second.setIcon).toHaveBeenCalledWith(
       expect.objectContaining({
-        options: expect.objectContaining({ iconUrl: '/img/pin-active.svg' }),
+        options: {
+          iconUrl: '/img/pin-active.svg',
+          iconSize: [40, 40],
+          iconAnchor: [20, 40],
+        },
       }),
     );
   });
