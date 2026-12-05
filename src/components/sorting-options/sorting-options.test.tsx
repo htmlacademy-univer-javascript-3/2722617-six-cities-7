@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import { SORTING_OPTIONS, SortingType } from '../../const';
 import { renderWithProviders } from '../../test/render';
@@ -30,6 +31,34 @@ describe('SortingOptions', () => {
 
     expect(container.querySelector('.places__option--active')).toHaveTextContent(
       SortingType.PriceLowToHigh,
+    );
+  });
+
+  it('toggles the options list when the current sorting is clicked', async () => {
+    const { container } = renderWithProviders(
+      <SortingOptions currentSorting={SortingType.Popular} onSortingChange={vi.fn()} />,
+    );
+    const options = container.querySelector('.places__options');
+
+    await userEvent.click(container.querySelector('.places__sorting-type') as Element);
+    expect(options).toHaveClass('places__options--opened');
+
+    await userEvent.click(container.querySelector('.places__sorting-type') as Element);
+    expect(options).not.toHaveClass('places__options--opened');
+  });
+
+  it('calls the sorting change callback and closes the list', async () => {
+    const onSortingChange = vi.fn();
+    const { container } = renderWithProviders(
+      <SortingOptions currentSorting={SortingType.Popular} onSortingChange={onSortingChange} />,
+    );
+
+    await userEvent.click(container.querySelector('.places__sorting-type') as Element);
+    await userEvent.click(screen.getByText(SortingType.TopRatedFirst));
+
+    expect(onSortingChange).toHaveBeenCalledWith(SortingType.TopRatedFirst);
+    expect(container.querySelector('.places__options')).not.toHaveClass(
+      'places__options--opened',
     );
   });
 });

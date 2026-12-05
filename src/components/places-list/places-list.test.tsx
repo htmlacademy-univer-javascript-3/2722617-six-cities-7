@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders } from '../../test/render';
 import { makeOffer } from '../../test/factories';
 import PlacesList from './places-list';
@@ -25,5 +25,19 @@ describe('PlacesList', () => {
     const cards = container.querySelectorAll('article');
     expect(cards[0]).not.toHaveClass('place-card--active');
     expect(cards[1]).toHaveClass('place-card--active');
+  });
+
+  it('forwards hover events from a card to the parent', () => {
+    const onHover = vi.fn();
+    const { container } = renderWithProviders(
+      <PlacesList offers={offers} activeOfferId={null} onHover={onHover} />,
+    );
+    const card = container.querySelectorAll('article')[1];
+
+    fireEvent.mouseEnter(card);
+    expect(onHover).toHaveBeenCalledWith(offers[1].id);
+
+    fireEvent.mouseLeave(card);
+    expect(onHover).toHaveBeenLastCalledWith(null);
   });
 });

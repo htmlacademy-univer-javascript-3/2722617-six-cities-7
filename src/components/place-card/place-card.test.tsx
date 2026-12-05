@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders } from '../../test/render';
 import { makeOffer } from '../../test/factories';
 import PlaceCardComponent from './place-card';
@@ -23,5 +23,20 @@ describe('PlaceCard', () => {
     );
 
     expect(container.querySelector('article')).toHaveClass('place-card--active');
+  });
+
+  it('reports hover enter and leave', () => {
+    const offer = makeOffer();
+    const onHover = vi.fn();
+    const { container } = renderWithProviders(
+      <PlaceCardComponent {...offer} isActive={false} onHover={onHover} />,
+    );
+    const card = container.querySelector('article') as Element;
+
+    fireEvent.mouseEnter(card);
+    expect(onHover).toHaveBeenCalledWith(offer.id);
+
+    fireEvent.mouseLeave(card);
+    expect(onHover).toHaveBeenLastCalledWith(null);
   });
 });

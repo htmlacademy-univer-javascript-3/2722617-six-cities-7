@@ -1,12 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import axios from 'axios';
+import MockAdapter from 'axios-mock-adapter';
 
+import { AuthorizationStatus } from '../../const';
 import { PlaceCardType } from '../../types/place-card';
+import { makeOffer, makeServerOffer } from '../../test/factories';
 import { renderWithProviders } from '../../test/render';
+import { createTestStore, makeRootState } from '../../test/store';
 import { BookmarkButton, OfferBookmarkButton, OfferCardBody, RatingBar } from '.';
 import type { OfferCardBodyProps } from '.';
 import BookmarkIcon from './bookmark-icon';
 import PriceBlock from './price-block';
+
+function createAuthStore(offer: ReturnType<typeof makeOffer>) {
+  const api = axios.create();
+  const mockApi = new MockAdapter(api, { onNoMatch: 'throwException' });
+  const store = createTestStore({
+    api,
+    preloadedState: makeRootState({
+      user: { authorizationStatus: AuthorizationStatus.Auth },
+      data: { offers: [offer] },
+    }),
+  });
+
+  return { api, mockApi, store };
+}
 
 describe('RatingBar', () => {
   it('renders the rating width', () => {
@@ -44,6 +64,22 @@ describe('BookmarkButton', () => {
     expect(screen.getByText('In bookmarks')).toBeInTheDocument();
     expect(screen.getByRole('button')).toHaveClass('place-card__bookmark-button--active');
   });
+
+  it('adds the offer to favorites on click', async () => {
+    const offer = makeOffer({ id: 'offer-1', isBookmarked: false });
+    const { mockApi, store } = createAuthStore(offer);
+    mockApi
+      .onPost('/favorite/offer-1')
+      .reply(200, makeServerOffer({ id: 'offer-1', isFavorite: true }));
+
+    renderWithProviders(<BookmarkButton isActive={false} offerId="offer-1" />, { store });
+    await userEvent.click(screen.getByRole('button'));
+
+    await waitFor(() => {
+      expect(store.getState().data.offers[0].isBookmarked).toBe(true);
+    });
+    mockApi.restore();
+  });
 });
 
 describe('OfferBookmarkButton', () => {
@@ -52,6 +88,23 @@ describe('OfferBookmarkButton', () => {
 
     expect(screen.getByText('In bookmarks')).toBeInTheDocument();
     expect(screen.getByRole('button')).toHaveClass('offer__bookmark-button--active');
+  });
+
+  it('removes the offer from favorites on click', async () => {
+    const offer = makeOffer({ id: 'offer-1', isBookmarked: true });
+    const { mockApi, store } = createAuthStore(offer);
+    mockApi
+      .onDelete('/favorite/offer-1')
+      .reply(200, makeServerOffer({ id: 'offer-1', isFavorite: false }));
+
+    renderWithProviders(<OfferBookmarkButton isActive offerId="offer-1" />, { store });
+    await userEvent.click(screen.getByRole('button'));
+
+    await waitFor(() => {
+      expect(store.getState().data.offers[0].isBookmarked).toBe(false);
+    });
+    expect(mockApi.history.delete).toHaveLength(1);
+    mockApi.restore();
   });
 });
 
