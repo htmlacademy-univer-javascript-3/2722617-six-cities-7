@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import { renderWithProviders } from '../../test/render';
 import { makeCity } from '../../test/factories';
@@ -29,5 +30,18 @@ describe('CitiesList', () => {
     expect(screen.getByText(cities[0].name).closest('a')).not.toHaveClass(
       'tabs__item--active',
     );
+  });
+
+  it('reports the clicked city', async () => {
+    const cities = [makeCity('Paris'), makeCity('Amsterdam')];
+    const onCityChange = vi.fn();
+
+    renderWithProviders(
+      <CitiesList cities={cities} activeCity={cities[0]} onCityChange={onCityChange} />,
+    );
+
+    await userEvent.click(screen.getByText('Amsterdam'));
+
+    expect(onCityChange).toHaveBeenCalledWith(cities[1]);
   });
 });
