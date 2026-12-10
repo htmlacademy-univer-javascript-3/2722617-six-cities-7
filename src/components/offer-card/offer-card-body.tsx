@@ -56,7 +56,9 @@ function OfferCardBody({
         <div className="place-card__rating rating">
           <RatingBar rating={getRatingPercentage(rating)} />
         </div>
-        <h2 className="place-card__name">{title}</h2>
+        <h2 className="place-card__name">
+          <Link to={`${AppRoute.Offer}/${offerId}`}>{title}</Link>
+        </h2>
         <p className="place-card__type">{type}</p>
       </div>
     </>

@@ -135,7 +135,12 @@ describe('OfferCardBody', () => {
     renderWithProviders(<OfferCardBody {...props} />);
 
     expect(screen.getByText('Premium')).toBeInTheDocument();
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/offer/offer-1');
+    expect(screen.getAllByRole('link')).toHaveLength(2);
+    expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', '/offer/offer-1');
+    expect(screen.getByRole('link', { name: 'Nice apartment' })).toHaveAttribute(
+      'href',
+      '/offer/offer-1',
+    );
     expect(screen.getByAltText('Place image')).toHaveAttribute('src', 'img/offer-1.jpg');
     expect(screen.getByText('Nice apartment')).toBeInTheDocument();
     expect(screen.getByText(PlaceCardType.Apartment)).toBeInTheDocument();
