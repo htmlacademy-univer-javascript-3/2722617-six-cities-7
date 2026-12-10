@@ -12,7 +12,7 @@ import RatingBar from '../../components/offer-card/rating-bar';
 import OfferBookmarkButton from '../../components/offer-card/offer-bookmark-button';
 import Spinner from '../../components/spinner/spinner';
 import { AppRoute, AuthorizationStatus } from '../../const';
-import { getNumericRating } from '../../utils/rating';
+import { getNumericRating, getRatingPercentage } from '../../utils/rating';
 
 function Offer(): JSX.Element {
   const { id } = useParams<{ id: string }>();
@@ -89,7 +89,7 @@ function Offer(): JSX.Element {
                 <OfferBookmarkButton offerId={offer.id} isActive={offer.isBookmarked} />
               </div>
               <div className="offer__rating rating">
-                <RatingBar rating={offer.rating} />
+                <RatingBar rating={getRatingPercentage(offer.rating)} />
                 <span className="offer__rating-value rating__value">{getNumericRating(offer.rating)}</span>
               </div>
               <ul className="offer__features">

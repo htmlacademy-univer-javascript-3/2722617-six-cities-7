@@ -32,7 +32,7 @@ export const makeOffer = (overrides: Partial<PlaceCard> = {}): PlaceCard => ({
   cost: faker.datatype.number({ min: 50, max: 500 }),
   title: faker.lorem.words(),
   type: PlaceCardType.Apartment,
-  rating: 80,
+  rating: 4,
   isPremium: faker.datatype.boolean(),
   isBookmarked: faker.datatype.boolean(),
   city: makeCity(),

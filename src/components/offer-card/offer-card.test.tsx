@@ -122,7 +122,7 @@ describe('PriceBlock', () => {
 describe('OfferCardBody', () => {
   const props: OfferCardBodyProps = {
     isPremium: true,
-    rating: 80,
+    rating: 4,
     cost: 120,
     title: 'Nice apartment',
     type: PlaceCardType.Apartment,

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import type { PlaceCardType, Rating } from '../../types/place-card';
 import { AppRoute } from '../../const';
+import { getRatingPercentage } from '../../utils/rating';
 import RatingBar from './rating-bar';
 import PriceBlock from './price-block';
 
@@ -53,7 +54,7 @@ function OfferCardBody({
       <div className="place-card__info">
         <PriceBlock cost={cost} offerId={offerId} bookmarkActive={bookmarkActive} />
         <div className="place-card__rating rating">
-          <RatingBar rating={rating} />
+          <RatingBar rating={getRatingPercentage(rating)} />
         </div>
         <h2 className="place-card__name">{title}</h2>
         <p className="place-card__type">{type}</p>
