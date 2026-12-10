@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import Footer from '../../components/footer/footer';
 import Header from '../../components/header/header';
 import FavoritesPlacesList from '../../components/favorites-places-list/favorites-places-list';
+import ServerError from '../../components/server-error/server-error';
 import Spinner from '../../components/spinner/spinner';
 import { DataLoadingStatus } from '../../const';
 import { fetchFavoritesAction } from '../../store/api-actions';
@@ -13,6 +14,7 @@ function Favorites(): JSX.Element {
   const dispatch = useAppDispatch();
   const favorites = useAppSelector((state) => state.data.favorites);
   const favoritesStatus = useAppSelector((state) => state.data.favoritesStatus);
+  const favoritesError = useAppSelector((state) => state.data.favoritesError);
 
   useEffect(() => {
     dispatch(fetchFavoritesAction());
@@ -28,6 +30,20 @@ function Favorites(): JSX.Element {
         <main className="page__main page__main--favorites">
           <div className="page__favorites-container container">
             <Spinner label="Загрузка избранного…" />
+          </div>
+        </main>
+        <Footer withContainer />
+      </div>
+    );
+  }
+
+  if (favoritesStatus === DataLoadingStatus.Error) {
+    return (
+      <div className="page">
+        <Header />
+        <main className="page__main page__main--favorites">
+          <div className="page__favorites-container container">
+            <ServerError message={favoritesError ?? 'Не удалось загрузить избранные предложения.'} />
           </div>
         </main>
         <Footer withContainer />
