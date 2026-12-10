@@ -79,6 +79,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
               type="radio"
               checked={review.rating === star}
               onChange={handleRatingChange}
+              disabled={isSubmitting}
             />
             <label
               htmlFor={`${star}-stars`}
@@ -99,6 +100,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
         placeholder="Tell how was your stay, what you like and what can be improved"
         value={review.text}
         onChange={handleTextareaChange}
+        disabled={isSubmitting}
       />
       <div className="reviews__button-wrapper">
         <p className="reviews__help">
