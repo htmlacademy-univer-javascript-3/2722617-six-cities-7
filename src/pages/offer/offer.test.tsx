@@ -103,7 +103,7 @@ describe('Offer', () => {
       reviews: [review],
       isPremium: true,
     });
-    const nearby = makeOffer({ title: 'Nearby offer' });
+    const nearby = makeOffer({ title: 'Nearby offer', isPremium: false });
 
     renderOffer({
       data: {
@@ -148,7 +148,8 @@ describe('Offer', () => {
     expect(screen.getByTestId('map')).toHaveAttribute('data-selected', 'offer-1');
   });
 
-  it('hides the review form for a guest', () => {    const offer = makeOfferDetail({ id: 'offer-1' });
+  it('hides the review form for a guest', () => {
+    const offer = makeOfferDetail({ id: 'offer-1' });
 
     renderOffer({
       data: { offerDetails: { 'offer-1': offer }, nearbyOffers: { 'offer-1': [] } },

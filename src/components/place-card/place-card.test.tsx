@@ -30,7 +30,8 @@ describe('PlaceCard', () => {
     );
   });
 
-  it('marks the active card', () => {    const { container } = renderWithProviders(
+  it('marks the active card', () => {
+    const { container } = renderWithProviders(
       <PlaceCardComponent {...makeOffer()} isActive onHover={vi.fn()} />,
     );
 
