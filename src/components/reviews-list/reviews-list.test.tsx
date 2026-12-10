@@ -29,4 +29,20 @@ describe('ReviewList', () => {
       expect(screen.getByText(review.comment)).toBeInTheDocument();
     });
   });
+
+  it('shows the ten newest reviews, newest first', () => {
+    const reviews = Array.from({ length: 12 }, (_, index) => makeReview({
+      comment: `review-${index}`,
+      date: new Date(2020, 0, index + 1).toISOString(),
+    }));
+
+    const { container } = renderWithProviders(<ReviewList reviews={reviews} />);
+    const comments = Array.from(container.querySelectorAll('.reviews__text'))
+      .map((node) => node.textContent);
+
+    expect(screen.getByText('12')).toBeInTheDocument();
+    expect(comments).toHaveLength(10);
+    expect(comments[0]).toBe('review-11');
+    expect(comments[9]).toBe('review-2');
+  });
 });
