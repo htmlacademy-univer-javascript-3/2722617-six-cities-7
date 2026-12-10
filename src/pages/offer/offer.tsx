@@ -68,7 +68,7 @@ function Offer(): JSX.Element {
         <section className="offer">
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
-              {offer.images.map((image) => (
+              {offer.images.slice(0, 6).map((image) => (
                 <div className="offer__image-wrapper" key={image}>
                   <img className="offer__image" src={image} alt={offer.title} />
                 </div>
@@ -143,7 +143,7 @@ function Offer(): JSX.Element {
             </div>
           </div>
           <section className="offer__map map">
-            <Map city={offer.city} offers={nearPlaces} selectedOfferId={offer.id} />
+            <Map city={offer.city} offers={[offer, ...nearPlaces]} selectedOfferId={offer.id} />
           </section>
         </section>
         <div className="container">

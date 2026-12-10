@@ -18,7 +18,13 @@ import type { RootStateOverrides } from '../../test/store';
 import Offer from './offer';
 
 vi.mock('../../components/map/map', () => ({
-  default: () => <div data-testid="map" />,
+  default: (props: { offers: unknown[]; selectedOfferId: string | null }) => (
+    <div
+      data-testid="map"
+      data-offers={props.offers.length}
+      data-selected={props.selectedOfferId ?? ''}
+    />
+  ),
 }));
 
 const pending = () => new Promise<never>(() => undefined);
@@ -116,8 +122,33 @@ describe('Offer', () => {
     expect(screen.getByTestId('map')).toBeInTheDocument();
   });
 
-  it('hides the review form for a guest', () => {
+  it('shows at most six gallery images', () => {
+    const images = Array.from({ length: 8 }, (_, index) => `img/photo-${index}.jpg`);
+    const offer = makeOfferDetail({ id: 'offer-1', images, title: 'Luxury apartment' });
+
+    renderOffer({
+      data: { offerDetails: { 'offer-1': offer }, nearbyOffers: { 'offer-1': [] } },
+    });
+
+    expect(screen.getAllByRole('img', { name: 'Luxury apartment' })).toHaveLength(6);
+  });
+
+  it('marks the current offer and nearby offers on the map', () => {
     const offer = makeOfferDetail({ id: 'offer-1' });
+    const nearby = [makeOffer(), makeOffer(), makeOffer()];
+
+    renderOffer({
+      data: {
+        offerDetails: { 'offer-1': offer },
+        nearbyOffers: { 'offer-1': nearby },
+      },
+    });
+
+    expect(screen.getByTestId('map')).toHaveAttribute('data-offers', '4');
+    expect(screen.getByTestId('map')).toHaveAttribute('data-selected', 'offer-1');
+  });
+
+  it('hides the review form for a guest', () => {    const offer = makeOfferDetail({ id: 'offer-1' });
 
     renderOffer({
       data: { offerDetails: { 'offer-1': offer }, nearbyOffers: { 'offer-1': [] } },
