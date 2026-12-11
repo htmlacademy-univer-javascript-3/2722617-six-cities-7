@@ -60,10 +60,12 @@ describe('ReviewForm', () => {
     expect(submit).toBeEnabled();
   });
 
-  it('disables the submit button while submitting', () => {
+  it('disables the form while submitting', () => {
     renderForm({ data: { reviewSubmitStatus: DataLoadingStatus.Loading } });
 
     expect(screen.getByRole('button', { name: 'Submit' })).toBeDisabled();
+    expect(screen.getByPlaceholderText(/Tell how was your stay/)).toBeDisabled();
+    expect(document.getElementById('5-stars')).toBeDisabled();
   });
 
   it('submits the review and resets the form', async () => {

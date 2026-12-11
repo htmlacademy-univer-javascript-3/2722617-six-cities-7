@@ -12,7 +12,7 @@ import RatingBar from '../../components/offer-card/rating-bar';
 import OfferBookmarkButton from '../../components/offer-card/offer-bookmark-button';
 import Spinner from '../../components/spinner/spinner';
 import { AppRoute, AuthorizationStatus } from '../../const';
-import { getNumericRating } from '../../utils/rating';
+import { getNumericRating, getRatingPercentage } from '../../utils/rating';
 
 function Offer(): JSX.Element {
   const { id } = useParams<{ id: string }>();
@@ -68,7 +68,7 @@ function Offer(): JSX.Element {
         <section className="offer">
           <div className="offer__gallery-container container">
             <div className="offer__gallery">
-              {offer.images.map((image) => (
+              {[...new Set(offer.images)].slice(0, 6).map((image) => (
                 <div className="offer__image-wrapper" key={image}>
                   <img className="offer__image" src={image} alt={offer.title} />
                 </div>
@@ -89,7 +89,7 @@ function Offer(): JSX.Element {
                 <OfferBookmarkButton offerId={offer.id} isActive={offer.isBookmarked} />
               </div>
               <div className="offer__rating rating">
-                <RatingBar rating={offer.rating} />
+                <RatingBar rating={getRatingPercentage(offer.rating)} />
                 <span className="offer__rating-value rating__value">{getNumericRating(offer.rating)}</span>
               </div>
               <ul className="offer__features">
@@ -143,7 +143,7 @@ function Offer(): JSX.Element {
             </div>
           </div>
           <section className="offer__map map">
-            <Map city={offer.city} offers={nearPlaces} selectedOfferId={offer.id} />
+            <Map city={offer.city} offers={[offer, ...nearPlaces]} selectedOfferId={offer.id} />
           </section>
         </section>
         <div className="container">

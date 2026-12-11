@@ -1,4 +1,4 @@
-export type Rating = 0 | 20 | 40 | 60 | 80 | 100;
+export type Rating = number;
 
 export type Location = Readonly<{
   latitude: number;

@@ -1,21 +1,33 @@
-import { useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
-import { Navigate } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import type { ChangeEvent, FormEvent, MouseEvent } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 
 import Header from '../../components/header/header';
-import { AppRoute, AuthorizationStatus } from '../../const';
+import { AppRoute, AuthorizationStatus, CITIES } from '../../const';
+import { changeCity } from '../../store/data-slice';
 import { login } from '../../store/api-actions';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import type { LoginData } from '../../types/server';
 
 function Login(): JSX.Element {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const authorizationStatus = useAppSelector((state) => state.user.authorizationStatus);
   const [formData, setFormData] = useState<LoginData>({ email: '', password: '' });
+  const quickCity = useMemo(
+    () => CITIES[Math.floor(Math.random() * CITIES.length)],
+    [],
+  );
 
   const handleChange = (evt: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = evt.target;
     setFormData({ ...formData, [name]: value });
+  };
+
+  const handleQuickCityClick = (evt: MouseEvent<HTMLAnchorElement>) => {
+    evt.preventDefault();
+    dispatch(changeCity(quickCity));
+    navigate(AppRoute.Main);
   };
 
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {
@@ -67,8 +79,8 @@ function Login(): JSX.Element {
           </section>
           <section className="locations locations--login locations--current">
             <div className="locations__item">
-              <a className="locations__item-link" href="#">
-                <span>Amsterdam</span>
+              <a className="locations__item-link" href="#" onClick={handleQuickCityClick}>
+                <span>{quickCity.name}</span>
               </a>
             </div>
           </section>

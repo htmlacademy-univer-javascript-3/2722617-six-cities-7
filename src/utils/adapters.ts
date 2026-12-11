@@ -16,8 +16,7 @@ function adaptType(type: string): PlaceCardType {
 }
 
 function adaptRating(rating: number): Rating {
-  const normalized = Math.min(Math.max(Math.round(rating), 0), 5);
-  return [0, 20, 40, 60, 80, 100][normalized] as Rating;
+  return Math.min(Math.max(rating, 0), 5);
 }
 
 export function adaptOfferToClient(offer: OfferPreviewResponse): PlaceCard {

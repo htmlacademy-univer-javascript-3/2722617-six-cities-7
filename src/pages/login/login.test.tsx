@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axios from 'axios';
@@ -6,7 +6,7 @@ import type { AxiosInstance } from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import { Route, Routes } from 'react-router-dom';
 
-import { AuthorizationStatus } from '../../const';
+import { AuthorizationStatus, CITIES } from '../../const';
 import { makeAuthInfo } from '../../test/factories';
 import { renderWithProviders } from '../../test/render';
 import { createTestStore, makeRootState } from '../../test/store';
@@ -39,6 +39,7 @@ describe('Login', () => {
 
   afterEach(() => {
     mockApi.restore();
+    vi.restoreAllMocks();
   });
 
   it('renders the login form', () => {
@@ -87,6 +88,18 @@ describe('Login', () => {
       user: { authorizationStatus: AuthorizationStatus.Auth },
     });
 
+    expect(screen.getByText('main page')).toBeInTheDocument();
+  });
+
+  it('opens a random city on the main page', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.8);
+    const expectedCity = CITIES[Math.floor(0.8 * CITIES.length)];
+    const { store } = renderLogin();
+
+    expect(screen.getByRole('link', { name: expectedCity.name })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: expectedCity.name }));
+
+    expect(store.getState().data.city.name).toBe(expectedCity.name);
     expect(screen.getByText('main page')).toBeInTheDocument();
   });
 });

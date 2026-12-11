@@ -77,4 +77,15 @@ describe('Favorites', () => {
       expect(screen.getByText('Loaded offer')).toBeInTheDocument();
     });
   });
+
+  it('shows the server error when favorites fail to load', async () => {
+    mockApi.onGet('/favorite').reply(500);
+
+    renderFavorites();
+
+    expect(
+      await screen.findByText('Не удалось загрузить избранные предложения. Попробуйте ещё раз.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Nothing yet saved.')).not.toBeInTheDocument();
+  });
 });

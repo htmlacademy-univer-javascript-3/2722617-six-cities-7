@@ -17,6 +17,19 @@ describe('PlaceCard', () => {
     expect(screen.getByText('Premium')).toBeInTheDocument();
   });
 
+  it('links the title to the offer page', () => {
+    const offer = makeOffer();
+
+    renderWithProviders(
+      <PlaceCardComponent {...offer} isActive={false} onHover={vi.fn()} />,
+    );
+
+    expect(screen.getByRole('link', { name: offer.title })).toHaveAttribute(
+      'href',
+      `/offer/${offer.id}`,
+    );
+  });
+
   it('marks the active card', () => {
     const { container } = renderWithProviders(
       <PlaceCardComponent {...makeOffer()} isActive onHover={vi.fn()} />,
