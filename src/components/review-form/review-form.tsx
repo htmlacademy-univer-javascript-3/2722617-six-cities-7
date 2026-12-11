@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 const MIN_REVIEW_LENGTH = 50;
 const MAX_REVIEW_LENGTH = 300;
 
-const ratingTitles: Record<number, string> = {
+const RATING_TITLES: Record<number, string> = {
   5: 'perfect',
   4: 'good',
   3: 'not bad',
@@ -84,7 +84,7 @@ function ReviewForm({ offerId }: ReviewFormProps): JSX.Element {
             <label
               htmlFor={`${star}-stars`}
               className="reviews__rating-label form__rating-label"
-              title={ratingTitles[star]}
+              title={RATING_TITLES[star]}
             >
               <svg className="form__star-image" width="37" height="33">
                 <use xlinkHref="#icon-star" />

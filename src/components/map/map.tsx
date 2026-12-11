@@ -16,13 +16,13 @@ type MapProps = {
   selectedOfferId: string | null;
 };
 
-const defaultCustomIcon = new Icon({
+const DEFAULT_CUSTOM_ICON = new Icon({
   iconUrl: URL_MARKER_DEFAULT,
   iconSize: [40, 40],
   iconAnchor: [20, 40],
 });
 
-const currentCustomIcon = new Icon({
+const CURRENT_CUSTOM_ICON = new Icon({
   iconUrl: URL_MARKER_CURRENT,
   iconSize: [40, 40],
   iconAnchor: [20, 40],
@@ -120,8 +120,8 @@ function MapInner({ city, offers, selectedOfferId }: MapProps): JSX.Element {
           {
             icon:
               offer.id === selectedOfferId
-                ? currentCustomIcon
-                : defaultCustomIcon,
+                ? CURRENT_CUSTOM_ICON
+                : DEFAULT_CUSTOM_ICON,
           },
         );
         marker.addTo(markerLayer);
@@ -136,11 +136,11 @@ function MapInner({ city, offers, selectedOfferId }: MapProps): JSX.Element {
     const prevId = prevSelectedIdRef.current;
 
     if (prevId !== null && markersRef.current[prevId]) {
-      markersRef.current[prevId].setIcon(defaultCustomIcon);
+      markersRef.current[prevId].setIcon(DEFAULT_CUSTOM_ICON);
     }
 
     if (selectedOfferId !== null && markersRef.current[selectedOfferId]) {
-      markersRef.current[selectedOfferId].setIcon(currentCustomIcon);
+      markersRef.current[selectedOfferId].setIcon(CURRENT_CUSTOM_ICON);
     }
 
     prevSelectedIdRef.current = selectedOfferId;
