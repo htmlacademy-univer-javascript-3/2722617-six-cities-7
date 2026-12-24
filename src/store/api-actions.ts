@@ -74,13 +74,8 @@ export const login = createAsyncThunk<AuthInfoResponse, LoginData, ThunkConfig>(
 export const logout = createAsyncThunk<void, undefined, ThunkConfig>(
   'user/logout',
   async (_arg, { extra: api }) => {
-    try {
-      await api.delete('/logout');
-    } catch {
-      // даже если сервер недоступен, локальную сессию нужно сбросить
-    } finally {
-      dropToken();
-    }
+    await api.delete('/logout').catch(() => undefined);
+    dropToken();
   }
 );
 
@@ -166,4 +161,3 @@ export const changeFavoriteStatusAction = createAsyncThunk<PlaceCard, ChangeFavo
     }
   }
 );
-

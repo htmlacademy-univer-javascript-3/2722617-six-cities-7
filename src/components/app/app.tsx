@@ -2,7 +2,11 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Route, BrowserRouter, Routes } from 'react-router-dom';
 
 import { AppRoute } from '../../const';
-import { checkAuth, fetchFavoritesAction, fetchOffersAction } from '../../store/api-actions';
+import {
+  checkAuth,
+  fetchFavoritesAction,
+  fetchOffersAction,
+} from '../../store/api-actions';
 import { useAppDispatch } from '../../store/hooks';
 import Main from '../../pages/main/main';
 import NotFound from '../../pages/not-found/not-found';
@@ -23,9 +27,7 @@ function App(): JSX.Element {
       .then(() => {
         dispatch(fetchFavoritesAction());
       })
-      .catch(() => {
-        // network error — reducer уже установил статус NoAuth
-      });
+      .catch(() => {});
   }, [dispatch]);
 
   return (
@@ -42,10 +44,7 @@ function App(): JSX.Element {
               </PrivateRoute>
             }
           />
-          <Route
-            path={`${AppRoute.Offer}/:id`}
-            element={<Offer />}
-          />
+          <Route path={`${AppRoute.Offer}/:id`} element={<Offer />} />
           <Route path={AppRoute.NotFound} element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
