@@ -77,7 +77,6 @@ export const logout = createAsyncThunk<void, undefined, ThunkConfig>(
     try {
       await api.delete('/logout');
     } catch {
-      // даже если сервер недоступен, локальную сессию нужно сбросить
     } finally {
       dropToken();
     }
@@ -166,4 +165,3 @@ export const changeFavoriteStatusAction = createAsyncThunk<PlaceCard, ChangeFavo
     }
   }
 );
-
